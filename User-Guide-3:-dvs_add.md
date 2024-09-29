@@ -63,13 +63,13 @@ see more about output [here](https://github.com/jelwing/dvs/wiki/User-Guide-3%3A
 
 # Example
 
-### Input:
+#### Input:
 
 ```
 dvs_add("data.csv")
 ```
 
-### Output: (columns truncated for example)
+#### Output: (columns truncated for example)
 
 ![1c9d4ed6-5c6d-43e0-a62b-d1b6c899ea83](https://github.com/user-attachments/assets/a8e110d7-3ab9-4855-a3d0-c016daa3979c)
 
@@ -77,24 +77,24 @@ dvs_add("data.csv")
 A version of a file in the storage directory can be updated by inputting it to `dvs_add` again. The outcome of a successfully updated file will be copied.
 
 ## Example: updated file
-### Input:
+#### Input:
 
 ```
 dvs_add(pk_data_path, message = "updated pk data with new data sent by client") 
 ```
 
-### Output:
+#### Output:
 
 <img width="960" alt="f60a9685-23ec-4a43-84c7-075aafd216c9" src="https://github.com/user-attachments/assets/c483f368-76f6-4c8d-8d52-fec406242b74">
 
 If an unchanged file is inputted to dvs_add, the file will not be re-copied to the storage directory, and dvs_add will perform no operations; it will not regenerate the file’s corresponding metadata file or modify the .gitignore in its parent directory. In this case, the outcome of the un-updated file will be present.
 
 ## Example: unchanged file
-### Input:
+#### Input:
 ```
 dvs_add(pk_data_path, message = "re-adding this file to see what happens") 
 ```
-### Output:
+#### Output:
 
 <img width="960" alt="2ddf7ee7-5d82-4bee-bea2-fa14adfb577d" src="https://github.com/user-attachments/assets/1bb9f16b-cbdb-4350-ac05-8b5e86dc57d9">
 
@@ -139,12 +139,14 @@ Includes rows for each inputted file with columns:
 
 - `error message`: if the outcome was error, the error message (if there was one), else NA
 
-# Example
+### Example
 
+#### Input: 
 ```
 dvs_add(c(pk_data_path, pk_data2_path, "../data"))
 ```
 
+#### Output: 
 <img width="960" alt="89eb9618-d9a2-49ea-bcb7-b421c612b264" src="https://github.com/user-attachments/assets/d57be486-b4ba-44c0-8adc-211ddc0650be">
 
 
@@ -166,9 +168,8 @@ dvs_add(c(pk_data_path, pk_data2_path, "../data"))
 
 - `absolute_path`: canonicalized path of the file
 
-#### Example
-Input:
-
+### Example
+#### Input:
 ```
 split <- dvs_add(c(pk_data_path, "../data"), split_output = TRUE)
 split$successes
@@ -191,8 +192,8 @@ split$successes
 
 - `absolute_path`: canonicalized path of the file
 
-#### Example
-Input:
+### Example
+#### Input:
 
 ```
 split <- dvs_add(c(pk_data_path, "../data"), split_output = TRUE)
